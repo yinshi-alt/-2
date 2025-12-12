@@ -1,0 +1,24 @@
+[
+  {
+    "id": "case-1",
+    "institutionId": "institution-1",
+    "institutionName": "示例银行",
+    "title": "供应链金融服务案例",
+    "description": "为某核心企业的供应商提供了1000万元的融资服务",
+    "amount": 10000000,
+    "enterpriseCount": 50,
+    "createdAt": "2025-12-06T09:19:12.334Z",
+    "updatedAt": "2025-12-06T09:19:12.334Z"
+  },
+  {
+    "id": "case-2",
+    "institutionId": "institution-2",
+    "institutionName": "示例物流企业",
+    "title": "物流数据上链案例",
+    "description": "为某电商平台提供了物流数据上链服务，实现了全程可追溯",
+    "amount": 5000000,
+    "enterpriseCount": 30,
+    "createdAt": "2025-12-06T09:19:12.334Z",
+    "updatedAt": "2025-12-06T09:19:12.334Z"
+  }
+]

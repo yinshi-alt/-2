@@ -1,0 +1,92 @@
+.admin-workbench {
+  padding: 20px;
+  background-color: #f0f2f5;
+  min-height: calc(100vh - 64px);
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.admin-header h2 {
+  margin: 0;
+  color: #1890ff;
+}
+
+.admin-body {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.quick-stats {
+  margin-bottom: 24px;
+}
+
+.admin-tabs {
+  margin-top: 20px;
+}
+
+.admin-tabs .ant-tabs-tabpane {
+  padding: 20px 0;
+}
+
+.notification-center {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .admin-workbench {
+    padding: 10px;
+  }
+  
+  .admin-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .admin-body {
+    padding: 15px;
+  }
+  
+  .admin-tabs .ant-tabs-nav {
+    flex-wrap: wrap;
+  }
+  
+  .admin-tabs .ant-tabs-tab {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+    font-size: 12px;
+  }
+  
+  .quick-stats .ant-col {
+    margin-bottom: 15px;
+  }
+}
+
+/* 动画效果 */
+.admin-tabs .ant-tabs-tab {
+  transition: all 0.3s ease;
+}
+
+.admin-tabs .ant-tabs-tab:hover {
+  transform: translateY(-2px);
+}
+
+.quick-stats .ant-card {
+  transition: all 0.3s ease;
+}
+
+.quick-stats .ant-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}

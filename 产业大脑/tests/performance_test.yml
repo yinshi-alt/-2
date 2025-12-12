@@ -1,0 +1,74 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 30
+      arrivalRate: 100
+      name: "持续30秒，100用户并发"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+
+scenarios:
+  - name: "核心业务场景测试"
+    flow:
+      # 1. 企业用户登录
+      - post:
+          url: "/api/auth/login"
+          json:
+            username: "enterprise"
+            password: "enterprise123"
+          capture:
+            - json: "$.token"
+              as: "token"
+          validate:
+            - jsonpath: "$.token"
+              exists: true
+      
+      # 2. 上传采购订单
+      - post:
+          url: "/api/upload/purchase-order"
+          headers:
+            Authorization: "Bearer {{ token }}"
+          json:
+            file: "test_purchase_order.pdf"
+            filename: "test_purchase_order.pdf"
+            contentType: "application/pdf"
+          validate:
+            - statusCode: 200
+      
+      # 3. 查询融资申请
+      - get:
+          url: "/api/financing/applications"
+          headers:
+            Authorization: "Bearer {{ token }}"
+          validate:
+            - statusCode: 200
+      
+      # 4. 模拟思考时间
+      - think: 1
+
+  - name: "银行用户审核场景"
+    flow:
+      # 1. 银行用户登录
+      - post:
+          url: "/api/auth/login"
+          json:
+            username: "bank"
+            password: "bank123"
+          capture:
+            - json: "$.token"
+              as: "token"
+          validate:
+            - jsonpath: "$.token"
+              exists: true
+      
+      # 2. 查询待审核列表
+      - get:
+          url: "/api/financing/applications?status=pending"
+          headers:
+            Authorization: "Bearer {{ token }}"
+          validate:
+            - statusCode: 200
+      
+      # 3. 模拟思考时间
+      - think: 2

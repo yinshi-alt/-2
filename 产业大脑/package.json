@@ -1,0 +1,28 @@
+{
+  "name": "industry-brain-platform",
+  "version": "1.0.0",
+  "description": "产业大脑平台 - Vercel部署版本",
+  "main": "api/index.js",
+  "scripts": {
+    "build": "cd frontend && npm run build",
+    "dev": "cd frontend && npm run dev",
+    "start": "node api/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "helmet": "^7.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "industry",
+    "brain",
+    "platform",
+    "vercel"
+  ],
+  "author": "Industry Brain Team",
+  "license": "MIT"
+}

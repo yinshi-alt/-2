@@ -1,0 +1,45 @@
+# Vercel部署专用Git忽略文件
+
+# 依赖目录
+node_modules/
+frontend/node_modules/
+
+# 构建输出
+frontend/dist/
+dist/
+build/
+
+# 环境变量
+.env
+.env.local
+.env.development
+.env.production
+
+# 日志文件
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# IDE和编辑器文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 临时文件
+*.tmp
+*.temp
+
+# 上传文件目录
+uploads/
+
+# 测试覆盖率
+coverage/
+
+# Vercel特定
+.vercel

@@ -1,0 +1,12 @@
+{
+  "invoiceId": "INV-2025-001",
+  "seller": "测试供应商有限公司",
+  "buyer": "测试客户有限公司",
+  "amount": 100000.00,
+  "taxRate": 0.13,
+  "taxAmount": 13000.00,
+  "totalAmount": 113000.00,
+  "invoiceDate": "2025-01-03",
+  "invoiceType": "增值税专用发票",
+  "status": "已开具"
+}

@@ -1,0 +1,139 @@
+.workbench {
+  padding: 20px;
+  min-height: calc(100vh - 64px);
+  background-color: #f0f2f5;
+}
+
+.role-selector {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.workbench-body {
+  margin-top: 20px;
+}
+
+.workbench-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.quick-stats {
+  margin-bottom: 24px;
+}
+
+.notification-center {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.workbench-tabs {
+  margin-top: 20px;
+}
+
+.workbench-tabs .ant-tabs-tabpane {
+  padding: 20px 0;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .workbench {
+    padding: 10px;
+  }
+  
+  .role-selector {
+    padding: 15px;
+    text-align: center;
+  }
+  
+  .role-selector .ant-space {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .role-selector .ant-btn {
+    margin: 5px;
+  }
+  
+  .workbench-content {
+    padding: 15px;
+  }
+  
+  .ant-col {
+    width: 100% !important;
+    margin-bottom: 20px;
+  }
+  
+  .quick-stats .ant-col {
+    width: 100% !important;
+    margin-bottom: 15px;
+  }
+  
+  /* 工作台标签页移动端适配 */
+  .workbench-tabs .ant-tabs-nav-wrap {
+    justify-content: center;
+  }
+  
+  .workbench-tabs .ant-tabs-tab {
+    font-size: 12px;
+    padding: 8px 12px;
+    margin-right: 4px;
+  }
+  
+  .workbench-tabs .ant-tabs-tab .anticon {
+    margin-right: 4px;
+  }
+  
+  /* 通知中心移动端适配 */
+  .notification-center {
+    margin-top: 20px;
+  }
+  
+  .notification-center .ant-alert {
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  
+  .notification-center .ant-alert-message {
+    word-break: break-all;
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 992px) {
+  .workbench-tabs .ant-tabs-nav {
+    flex-wrap: wrap;
+  }
+  
+  .workbench-tabs .ant-tabs-tab {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+  }
+}
+
+/* 动画效果 */
+.workbench-tabs .ant-tabs-tab {
+  transition: all 0.3s ease;
+}
+
+.workbench-tabs .ant-tabs-tab:hover {
+  transform: translateY(-2px);
+}
+
+.quick-stats .ant-card {
+  transition: all 0.3s ease;
+}
+
+.quick-stats .ant-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
