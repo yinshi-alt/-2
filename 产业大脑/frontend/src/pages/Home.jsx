@@ -73,17 +73,17 @@ const Home = () => {
               </Button>
             </Link>
             <Link to="/workbench?role=enterprise">
-              <Button style={{ marginLeft: 16, color: '#fff', borderColor: '#fff' }} size="large">
+              <Button type="primary" size="large" style={{ marginLeft: 16 }}>
                 企业端入口
               </Button>
             </Link>
             <Link to="/workbench?role=bank">
-              <Button style={{ marginLeft: 16, color: '#fff', borderColor: '#fff' }} size="large">
+              <Button type="primary" size="large" style={{ marginLeft: 16 }}>
                 银行端入口
               </Button>
             </Link>
             <Link to="/workbench?role=core-enterprise">
-              <Button style={{ marginLeft: 16, color: '#fff', borderColor: '#fff' }} size="large">
+              <Button type="primary" size="large" style={{ marginLeft: 16 }}>
                 核心企业端入口
               </Button>
             </Link>

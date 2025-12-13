@@ -118,7 +118,7 @@ const Dashboard = ({ title = "数据看板", type = "risk" }) => {
         lineChart?.dispose()
       }
     }
-  }, [loading])
+  }, [loading, barChart, pieChart, lineChart])
 
   // 更新图表数据
   const updateChartsData = () => {

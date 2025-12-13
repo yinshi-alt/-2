@@ -1,0 +1,94 @@
+{
+  "name": "industry-brain-platform",
+  "version": "1.0.0",
+  "description": "产业大脑平台 - EdgeOne Pages 部署配置",
+  
+  "build": {
+    "command": "cd frontend && npm install && npm run build",
+    "output": "frontend/dist",
+    "clean": true
+  },
+  
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "https://your-api-service.tencentcloudapi.com/$1",
+      "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+    },
+    {
+      "src": "/(.*\\.(js|css|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot))$",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  
+  "headers": [
+    {
+      "source": "**/*.{js,css}",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000"
+        }
+      ]
+    },
+    {
+      "source": "**/*.{png,jpg,jpeg,gif,svg,ico}",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000"
+        }
+      ]
+    }
+  ],
+  
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  
+  "env": {
+    "NODE_ENV": "production",
+    "PORT": "3001",
+    "FABRIC_NETWORK_CONFIG": "./src/config/fabric-network.json",
+    "FABRIC_CHANNEL_NAME": "mychannel",
+    "FABRIC_CHAINCODE_NAME": "industry-brain",
+    "FABRIC_ORG_NAME": "org1.example.com",
+    "FABRIC_USER_NAME": "admin",
+    "FABRIC_CA_URL": "http://localhost:7054",
+    "SYNC_INTERVAL": "300",
+    "JWT_SECRET": "your_jwt_secret_key_here",
+    "JWT_EXPIRES_IN": "24h",
+    "REFRESH_TOKEN_SECRET": "your_refresh_token_secret_key_here",
+    "REFRESH_TOKEN_EXPIRES_IN": "7d",
+    "PRIVATE_KEY_PATH": "./src/config/private_key.pem",
+    "PUBLIC_KEY_PATH": "./src/config/public_key.pem",
+    "UPLOAD_PATH": "./uploads",
+    "MAX_FILE_SIZE": "10MB"
+  },
+  
+  "functions": {
+    "api": {
+      "runtime": "nodejs16.x",
+      "handler": "api/index.handler",
+      "timeout": 30,
+      "memory": 256
+    }
+  },
+  
+  "regions": ["ap-shanghai"],
+  
+  "domain": {
+    "custom": "your-domain.com",
+    "certificate": "your-ssl-certificate-id"
+  }
+}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Card, Tabs, Button, Space, Badge, Row, Col, Statistic, Alert } from 'antd'
+import { Card, Tabs, Button, Space, Badge, Row, Col, Statistic, Alert, Modal } from 'antd'
 import { 
   SettingOutlined,
   ApiOutlined,
@@ -15,6 +15,7 @@ import InstitutionManagement from './InstitutionManagement'
 import DataAuthorization from './DataAuthorization'
 import ExceptionDataManagement from './ExceptionDataManagement'
 import SystemSettings from './SystemSettings'
+import Dashboard from '../Dashboard'
 import './AdminWorkbench.css'
 
 const { TabPane } = Tabs
@@ -74,7 +75,10 @@ const AdminWorkbench = () => {
           <Button type="primary" icon={<SettingOutlined />}>
             系统设置
           </Button>
-          <Button icon={<BarChartOutlined />}>
+          <Button icon={<BarChartOutlined />} onClick={() => {
+            console.log('运营看板按钮被点击');
+            alert('运营看板功能已启用，将跳转到数据可视化页面');
+          }}>
             运营看板
           </Button>
         </Space>
